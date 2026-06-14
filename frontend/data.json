@@ -1,0 +1,78 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "fullName": "Admin User",
+      "email": "admin@college.edu",
+      "password": "e86f78a8a3caf0b60d8e74e5942aa6d86dc150cd3c03338aef25b7d2d7e3acc7",
+      "role": "ADMIN"
+    },
+    {
+      "id": 2,
+      "fullName": "Student User",
+      "email": "student@college.edu",
+      "password": "b2a1f4fd0a460606b34c8913e2981dac8d2e283d778aba586c416ee2629bfa54",
+      "role": "STUDENT"
+    },
+    {
+      "id": 3,
+      "fullName": "saisarvan",
+      "email": "sarvanklcse@gmail.com",
+      "password": "63e3f5b82e154f4566402bd6f90e21b0394689e0c02950a72a90cd4931917693",
+      "role": "STUDENT"
+    },
+    {
+      "id": 4,
+      "fullName": "Test User",
+      "email": "testuser@college.edu",
+      "password": "c1b8b58c3e7ac442b525e87709d5c1aef49a5d5acb70551be645887a978e238a",
+      "role": "STUDENT"
+    }
+  ],
+  "applications": [
+    {
+      "id": 1,
+      "studentEmail": "sarvanklcse@gmail.com",
+      "fullName": "saisarvan",
+      "studentName": "saisarvan",
+      "status": "APPROVED",
+      "submittedAt": "2026-06-13T10:24:53.017189",
+      "phone": "8374201107",
+      "dateOfBirth": "2007-11-20",
+      "gender": "Male",
+      "addressLine": "kl university vijayawada",
+      "city": "vijayawada",
+      "state": "andharapradesh",
+      "postalCode": "520203",
+      "guardianName": "kishore",
+      "courseName": "DBMS",
+      "departmentName": "CSE",
+      "semester": 3,
+      "enrollmentYear": 2025,
+      "previousQualification": "software employee in tcs",
+      "statementOfPurpose": "for purpose of gaining knowledge"
+    },
+    {
+      "id": 2,
+      "studentEmail": "sarvanklcse@gmail.com",
+      "fullName": "saisarvan",
+      "studentName": "saisarvan",
+      "status": "REJECTED",
+      "submittedAt": "2026-06-14T09:28:09.496696",
+      "phone": "08374201107",
+      "dateOfBirth": "2007-11-20",
+      "gender": "Male",
+      "addressLine": "kl university vijayawada",
+      "city": "vijayawada",
+      "state": "andharapradesh",
+      "postalCode": "520203",
+      "guardianName": "kishore",
+      "courseName": "DBMS",
+      "departmentName": "CSE",
+      "semester": 3,
+      "enrollmentYear": 2025,
+      "previousQualification": "B.Tech 1st Year (Computer Science and Engineering) (if you are currently studying CSE) Or your last completed qualification, e.g., Intermediate (MPC).",
+      "statementOfPurpose": "I am passionate about computer science and technology and eager to enhance my knowledge and skills through this program. I aim to gain practical experience, improve my problem-solving abilities, and contribute effectively to future projects and innovations. This opportunity will help me achieve my academic and career goals."
+    }
+  ]
+}

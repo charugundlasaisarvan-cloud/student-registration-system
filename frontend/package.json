@@ -1,0 +1,13 @@
+{
+  "name": "campusflow-frontend",
+  "version": "1.0.0",
+  "description": "CampusFlow - Multi-Step Registration Workflow Portal",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "python -m http.server 3000"
+  },
+  "keywords": ["registration", "wizard", "campusflow"],
+  "author": "",
+  "license": "MIT"
+}

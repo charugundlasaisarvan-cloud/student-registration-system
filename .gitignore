@@ -1,0 +1,8 @@
+node_modules/
+__pycache__/
+*.pyc
+*.class
+target/
+.env
+*.log
+.DS_Store

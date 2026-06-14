@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusFlow | Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="dashboard-page">
+  <div class="dashboard-shell">
+    <aside class="sidebar">
+      <div>
+        <span class="eyebrow">CampusFlow</span>
+        <h1>Registration Hub</h1>
+      </div>
+      <nav class="side-nav">
+        <button class="nav-item active" data-view="overview">Overview</button>
+        <button class="nav-item" data-view="wizard">New Application</button>
+        <button class="nav-item" data-view="applications">Applications</button>
+      </nav>
+      <button id="logout-button" class="ghost-button">Logout</button>
+    </aside>
+
+    <main class="content">
+      <section class="topbar">
+        <div>
+          <p class="muted small">Logged in as</p>
+          <h2 id="welcome-name">Student</h2>
+          <p class="muted" id="role-description">Complete your registration workflow and track submissions.</p>
+        </div>
+        <div class="badge" id="role-badge">STUDENT</div>
+      </section>
+
+      <section id="overview" class="view-panel active">
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span>Total Applications</span>
+            <strong id="total-applications">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Pending</span>
+            <strong id="pending-applications">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Approved</span>
+            <strong id="approved-applications">0</strong>
+          </article>
+        </div>
+
+        <section class="glass-card hidden" id="admin-overview-card">
+          <div class="section-heading">
+            <div>
+              <h3>Admin Controls</h3>
+              <p class="muted">Review every submission, update approval status, and monitor the intake pipeline.</p>
+            </div>
+            <button class="primary-button small-button" id="review-applications">Review Applications</button>
+          </div>
+          <div class="timeline">
+            <div class="timeline-item"><span>1</span> Open applications</div>
+            <div class="timeline-item"><span>2</span> Inspect student records</div>
+            <div class="timeline-item"><span>3</span> Approve or reject</div>
+            <div class="timeline-item"><span>4</span> Refresh live stats</div>
+          </div>
+        </section>
+
+        <section class="glass-card">
+          <div class="section-heading">
+            <div>
+              <h3 id="workflow-title">Workflow Summary</h3>
+              <p class="muted" id="workflow-copy">Use the wizard to submit your complete registration details.</p>
+            </div>
+            <button class="primary-button small-button" id="launch-wizard">Start Wizard</button>
+          </div>
+          <div class="timeline">
+            <div class="timeline-item"><span>1</span> Personal details</div>
+            <div class="timeline-item"><span>2</span> Academic information</div>
+            <div class="timeline-item"><span>3</span> Contact and guardian details</div>
+            <div class="timeline-item"><span>4</span> Review and submit</div>
+          </div>
+        </section>
+      </section>
+
+      <section id="wizard" class="view-panel">
+        <div class="glass-card">
+          <div class="section-heading">
+            <div>
+              <h3>Registration Wizard</h3>
+              <p class="muted" id="wizard-copy">Complete the multi-step form and submit it for review.</p>
+            </div>
+            <div class="progress-pill">Step <span id="step-number">1</span> / 4</div>
+          </div>
+
+          <div class="wizard-progress">
+            <div class="wizard-bar" id="wizard-bar"></div>
+          </div>
+
+          <form id="wizard-form">
+            <section class="wizard-step active" data-step="1">
+              <div class="form-grid">
+                <label>
+                  <span>Phone</span>
+                  <input type="text" id="phone" required />
+                </label>
+                <label>
+                  <span>Date of Birth</span>
+                  <input type="date" id="dateOfBirth" required />
+                </label>
+                <label>
+                  <span>Gender</span>
+                  <select id="gender" required>
+                    <option value="">Select</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Other</option>
+                  </select>
+                </label>
+                <label class="full-span">
+                  <span>Address</span>
+                  <input type="text" id="addressLine" required />
+                </label>
+              </div>
+            </section>
+
+            <section class="wizard-step" data-step="2">
+              <div class="form-grid">
+                <label>
+                  <span>Course Name</span>
+                  <input type="text" id="courseName" required />
+                </label>
+                <label>
+                  <span>Department</span>
+                  <input type="text" id="departmentName" required />
+                </label>
+                <label>
+                  <span>Semester</span>
+                  <input type="number" id="semester" min="1" max="12" required />
+                </label>
+                <label>
+                  <span>Enrollment Year</span>
+                  <input type="number" id="enrollmentYear" min="2020" max="2035" required />
+                </label>
+              </div>
+            </section>
+
+            <section class="wizard-step" data-step="3">
+              <div class="form-grid">
+                <label>
+                  <span>City</span>
+                  <input type="text" id="city" required />
+                </label>
+                <label>
+                  <span>State</span>
+                  <input type="text" id="state" required />
+                </label>
+                <label>
+                  <span>Postal Code</span>
+                  <input type="text" id="postalCode" required />
+                </label>
+                <label>
+                  <span>Guardian Name</span>
+                  <input type="text" id="guardianName" required />
+                </label>
+              </div>
+            </section>
+
+            <section class="wizard-step" data-step="4">
+              <div class="form-grid">
+                <label>
+                  <span>Previous Qualification</span>
+                  <input type="text" id="previousQualification" required />
+                </label>
+                <label class="full-span">
+                  <span>Statement of Purpose</span>
+                  <textarea id="statementOfPurpose" rows="5" required></textarea>
+                </label>
+              </div>
+              <div class="review-box">
+                <h4>Review Note</h4>
+                <p class="muted">After submission, status will be marked as pending for admin review.</p>
+              </div>
+            </section>
+
+            <div class="wizard-actions">
+              <button type="button" id="prev-step" class="ghost-button">Previous</button>
+              <button type="button" id="next-step" class="primary-button">Next</button>
+              <button type="submit" id="submit-application" class="primary-button hidden">Submit Application</button>
+            </div>
+            <p id="wizard-message" class="status-text"></p>
+          </form>
+        </div>
+      </section>
+
+      <section id="applications" class="view-panel">
+        <div class="glass-card">
+          <div class="section-heading">
+            <div>
+              <h3>Submitted Applications</h3>
+              <p class="muted">Students see their records. Admins see everyone.</p>
+            </div>
+            <button id="refresh-applications" class="ghost-button">Refresh</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Student</th>
+                  <th>Course</th>
+                  <th>Department</th>
+                  <th>Status</th>
+                  <th>Submitted</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="applications-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Floating Help Assistant -->
+  <button id="floating-help-btn" class="floating-help-btn" type="button">
+    <span>❓ Help Assistant</span>
+  </button>
+
+  <div id="help-drawer" class="help-drawer">
+    <div class="help-header">
+      <h3>Contextual Help Search</h3>
+      <button id="help-close-btn" class="help-close-btn" type="button">&times;</button>
+    </div>
+    <div class="help-body">
+      <input type="text" id="help-search-input" class="help-search-input" placeholder="Type a question (e.g. 'password')..." />
+      <div id="help-results" class="help-results">
+        <p class="muted" style="color: var(--text-muted); font-size: 0.85rem;">Search registration instructions, credential requirements, and workflow policies.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js?v=1"></script>
+  <script src="/js/wizard.js?v=1"></script>
+  <script src="/js/help.js?v=1"></script>
+</body>
+</html>

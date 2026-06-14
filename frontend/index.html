@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusFlow | Registration Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+
+<body class="auth-page">
+  <div class="orb orb-one"></div>
+  <div class="orb orb-two"></div>
+  <main class="auth-shell">
+    <section class="hero-panel">
+      <span class="eyebrow">Multi-Step Registration Workflow</span>
+      <div class="hero-copy">
+        <h1>Launch student onboarding with clarity, security, and style.</h1>
+        <p>
+          CampusFlow guides students through a structured registration wizard while
+          your backend enforces JWT security, role-based access, and clean relational design.
+        </p>
+      </div>
+      <div class="demo-strip">
+        <div class="demo-card">
+          <span class="demo-label">Admin Demo</span>
+          <strong>admin@college.edu</strong>
+          <button class="ghost-button demo-button" type="button" data-demo="admin" data-email="admin@college.edu"
+            data-password="Admin@123">Use Demo</button>
+        </div>
+        <div class="demo-card">
+          <span class="demo-label">Student Demo</span>
+          <strong>student@college.edu</strong>
+          <button class="ghost-button demo-button" type="button" data-demo="student" data-email="student@college.edu"
+            data-password="Student@123">Use Demo</button>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <article>
+          <h3>JWT Secure</h3>
+          <p>Token-based authentication routed through a FastAPI gateway.</p>
+        </article>
+        <article>
+          <h3>Wizard Driven</h3>
+          <p>Four-step student registration flow with progress tracking.</p>
+        </article>
+        <article>
+          <h3>Admin Ready</h3>
+          <p>Role-aware dashboards for submission review and status control.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="auth-card">
+      <div class="role-selector">
+        <button class="role-button active" data-role="student" type="button">
+          <span>Student</span>
+        </button>
+        <button class="role-button" data-role="admin" type="button">
+          <span>Admin</span>
+        </button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-button active" data-target="login-form">Login</button>
+        <button class="tab-button" data-target="register-form">Register</button>
+      </div>
+
+      <form id="login-form" class="form-panel active">
+        <h2>Welcome back</h2>
+        <p class="muted">Sign in to continue your registration workflow.</p>
+        <label>
+          <span>Email</span>
+          <input type="email" id="login-email" placeholder="student@college.edu" required />
+        </label>
+        <label>
+          <span>Password</span>
+          <input type="password" id="login-password" placeholder="Enter password" required />
+        </label>
+        <p class="helper-text">Try the demo buttons on the left or login with your own registered account.</p>
+        <button type="submit" class="primary-button">Login</button>
+        <p id="login-message" class="status-text"></p>
+      </form>
+
+      <form id="register-form" class="form-panel">
+        <h2>Create account</h2>
+        <p class="muted">Start as a student and submit your application in minutes.</p>
+        <label>
+          <span>Full Name</span>
+          <input type="text" id="register-name" placeholder="John Doe" required />
+        </label>
+        <label>
+          <span>Email</span>
+          <input type="email" id="register-email" placeholder="john@college.edu" required />
+        </label>
+        <label>
+          <span>Password</span>
+          <input type="password" id="register-password" placeholder="Create strong password" required />
+        </label>
+        <p class="helper-text">Use at least 8 characters. New signups create student accounts, and the login form will
+          be prepared for you automatically.</p>
+        <button type="submit" class="primary-button">Register</button>
+        <p id="register-message" class="status-text"></p>
+      </form>
+
+      <div class="wizard-actions">
+        <button type="button" id="prev-step" class="ghost-button">
+          Previous
+        </button>
+
+        <button type="button" id="next-step" class="primary-button">
+          Next
+        </button>
+
+        <button type="submit" id="submit-application" class="primary-button hidden">
+          Submit Application
+        </button>
+      </div>
+
+      <p id="wizard-message" class="status-text"></p>
+
+    </section>
+  </main>
+
+  <!-- Floating Help Assistant -->
+  <button id="floating-help-btn" class="floating-help-btn" type="button">
+    <span>❓ Help Assistant</span>
+  </button>
+
+  <div id="help-drawer" class="help-drawer">
+    <div class="help-header">
+      <h3>Contextual Help Search</h3>
+      <button id="help-close-btn" class="help-close-btn" type="button">&times;</button>
+    </div>
+    <div class="help-body">
+      <input type="text" id="help-search-input" class="help-search-input" placeholder="Type a question (e.g. 'password')..." />
+      <div id="help-results" class="help-results">
+        <p class="muted" style="color: var(--text-muted); font-size: 0.85rem;">Search registration instructions, credential requirements, and workflow policies.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js?v=1"></script>
+  <script src="/js/auth.js?v=1"></script>
+  <script src="/js/help.js?v=1"></script>
+</body>
+
+</html>
