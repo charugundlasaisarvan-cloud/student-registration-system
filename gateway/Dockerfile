@@ -2,11 +2,11 @@ FROM python:3.11-slim
 
 WORKDIR /app
 
-COPY gateway/requirements.txt .
+COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY gateway /app
-COPY frontend /app/frontend
+COPY . /app
+COPY ../frontend /app/frontend
 
 EXPOSE 8000
 
